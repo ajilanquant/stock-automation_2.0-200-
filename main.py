@@ -15,72 +15,77 @@ from googleapiclient.http import MediaIoBaseUpload
 # STOCK UNIVERSE
 # =========================
 symbol_map = {
-    "^NSEI": ("Nifty", "Nifty 50"),
-    "RELIANCE.NS": ("Nifty", "Reliance Industries"),
-    "HDFCBANK.NS": ("Nifty", "HDFC Bank"),
-    "ICICIBANK.NS": ("Nifty", "ICICI Bank"),
-    "INFY.NS": ("Nifty", "Infosys"),
-    "ITC.NS": ("Nifty", "ITC"),
-    "TCS.NS": ("Nifty", "TCS"),
-    "LT.NS": ("Nifty", "Larsen & Toubro"),
-    "BHARTIARTL.NS": ("Nifty", "Bharti Airtel"),
-    "AXISBANK.NS": ("Nifty", "Axis Bank"),
-    "SBIN.NS": ("Nifty", "State Bank of India"),
 
-    "KOTAKBANK.NS": ("Financial Services", "Kotak Mahindra Bank"),
-    "BAJFINANCE.NS": ("Financial Services", "Bajaj Finance"),
-    "BAJAJFINSV.NS": ("Financial Services", "Bajaj Finserv"),
-    "HDFCLIFE.NS": ("Financial Services", "HDFC Life"),
-    "SBILIFE.NS": ("Financial Services", "SBI Life"),
+    # Financial / NBFC / Exchanges
+    "MCX.NS": ("Financial Services", "Multi Commodity Exchange"),
+    "IEX.NS": ("Financial Services", "Indian Energy Exchange"),
+    "BSE.NS": ("Financial Services", "BSE Limited"),
+    "CDSL.NS": ("Financial Services", "Central Depository Services"),
+    "MUTHOOTFIN.NS": ("Financial Services", "Muthoot Finance"),
+    "MANAPPURAM.NS": ("Financial Services", "Manappuram Finance"),
+    "CANBK.NS": ("Financial Services", "Canara Bank"),
+    "UNIONBANK.NS": ("Financial Services", "Union Bank of India"),
+    "FEDERALBNK.NS": ("Financial Services", "Federal Bank"),
 
-    "HCLTECH.NS": ("Information Technology", "HCL Technologies"),
-    "WIPRO.NS": ("Information Technology", "Wipro"),
-    "TECHM.NS": ("Information Technology", "Tech Mahindra"),
-    "LTIM.NS": ("Information Technology", "LTIMindtree"),
-    "TATAELXSI.NS": ("Information Technology", "Tata Elxsi"),
+    # Chemicals (Very Active Segment)
+    "UPL.NS": ("Chemicals", "UPL"),
+    "SRF.NS": ("Chemicals", "SRF Limited"),
+    "DEEPAKNTR.NS": ("Chemicals", "Deepak Nitrite"),
+    "PIIND.NS": ("Chemicals", "PI Industries"),
+    "AARTIIND.NS": ("Chemicals", "Aarti Industries"),
+    "NAVINFLUOR.NS": ("Chemicals", "Navin Fluorine"),
 
-    "HINDUNILVR.NS": ("Consumer Goods", "Hindustan Unilever"),
-    "NESTLEIND.NS": ("Consumer Goods", "Nestle India"),
-    "BRITANNIA.NS": ("Consumer Goods", "Britannia"),
-    "TATACONSUM.NS": ("Consumer Goods", "Tata Consumer Products"),
-    "DABUR.NS": ("Consumer Goods", "Dabur India"),
+    # Defence (High Momentum Stocks)
+    "HAL.NS": ("Defence", "Hindustan Aeronautics"),
+    "BHEL.NS": ("Capital Goods", "BHEL"),
+    "COCHINSHIP.NS": ("Defence", "Cochin Shipyard"),
+    "MAZDOCK.NS": ("Defence", "Mazagon Dock"),
+    "BDL.NS": ("Defence", "Bharat Dynamics"),
 
-    "MARUTI.NS": ("Automobiles", "Maruti Suzuki"),
-    "M&M.NS": ("Automobiles", "Mahindra & Mahindra"),
-    "TATAMOTORS.NS": ("Automobiles", "Tata Motors"),
-    "BAJAJ-AUTO.NS": ("Automobiles", "Bajaj Auto"),
-    "HEROMOTOCO.NS": ("Automobiles", "Hero MotoCorp"),
+    # Realty (Good Intraday Movers)
+    "LODHA.NS": ("Real Estate", "Macrotech Developers"),
+    "OBEROIRLTY.NS": ("Real Estate", "Oberoi Realty"),
+    "PRESTIGE.NS": ("Real Estate", "Prestige Estates"),
+    "GODREJPROP.NS": ("Real Estate", "Godrej Properties"),
+    "PHOENIXLTD.NS": ("Real Estate", "Phoenix Mills"),
 
-    "ULTRACEMCO.NS": ("Construction", "UltraTech Cement"),
-    "GRASIM.NS": ("Construction", "Grasim Industries"),
-    "SHREECEM.NS": ("Construction", "Shree Cement"),
-    "DLF.NS": ("Construction", "DLF"),
-    "AMBUJACEM.NS": ("Construction", "Ambuja Cements"),
+    # Retail / Consumption
+    "DMART.NS": ("Retail", "Avenue Supermarts"),
+    "TRENT.NS": ("Retail", "Trent"),
+    "NYKAA.NS": ("Retail", "FSN E-Commerce Ventures"),
+    "ZOMATO.NS": ("Consumer Services", "Zomato"),
+    "PAYTM.NS": ("Fintech", "One97 Communications"),
 
-    "NTPC.NS": ("Energy", "NTPC"),
-    "POWERGRID.NS": ("Energy", "Power Grid"),
-    "ONGC.NS": ("Energy", "ONGC"),
-    "BPCL.NS": ("Energy", "BPCL"),
-    "IOC.NS": ("Energy", "IOC"),
+    # Infrastructure / EPC
+    "RVNL.NS": ("Infrastructure", "Rail Vikas Nigam"),
+    "IRFC.NS": ("Infrastructure", "Indian Railway Finance Corporation"),
+    "KEC.NS": ("Infrastructure", "KEC International"),
+    "KNRCON.NS": ("Infrastructure", "KNR Constructions"),
 
-    "SUNPHARMA.NS": ("Pharmaceuticals", "Sun Pharma"),
-    "DRREDDY.NS": ("Pharmaceuticals", "Dr. Reddy's"),
-    "CIPLA.NS": ("Pharmaceuticals", "Cipla"),
-    "DIVISLAB.NS": ("Pharmaceuticals", "Divi's Labs"),
-    "APOLLOHOSP.NS": ("Pharmaceuticals", "Apollo Hospitals"),
+    # Airlines / Transport
+    "INDIGO.NS": ("Transport", "InterGlobe Aviation"),
+    "CONCOR.NS": ("Transport", "Container Corporation of India"),
 
-    "TATASTEEL.NS": ("Metals", "Tata Steel"),
-    "JSWSTEEL.NS": ("Metals", "JSW Steel"),
-    "HINDALCO.NS": ("Metals", "Hindalco"),
-    "COALINDIA.NS": ("Metals", "Coal India"),
-    "VEDL.NS": ("Metals", "Vedanta"),
+    # Agri / Fertilizer
+    "COROMANDEL.NS": ("Agri Inputs", "Coromandel International"),
+    "GNFC.NS": ("Chemicals", "Gujarat Narmada Valley Fertilizers"),
+    "CHAMBLFERT.NS": ("Fertilizers", "Chambal Fertilizers"),
 
-    "IDEA.NS": ("Telecommunication", "Vodafone Idea"),
-    "TATACOMM.NS": ("Telecommunication", "Tata Communications"),
-    "INDUSTOWER.NS": ("Telecommunication", "Indus Towers"),
-    "TEJASNET.NS": ("Telecommunication", "Tejas Networks"),
+    # Healthcare / Diagnostics
+    "LALPATHLAB.NS": ("Healthcare", "Dr Lal PathLabs"),
+    "METROPOLIS.NS": ("Healthcare", "Metropolis Healthcare"),
+    "FORTIS.NS": ("Healthcare", "Fortis Healthcare"),
+
+    # Cement (Different from your previous)
+    "JKCEMENT.NS": ("Construction", "JK Cement"),
+    "RAMCOCEM.NS": ("Construction", "Ramco Cements"),
+
+    # Power / Utilities
+    "NHPC.NS": ("Utilities", "NHPC"),
+    "TORNTPOWER.NS": ("Utilities", "Torrent Power"),
+    "CESC.NS": ("Utilities", "CESC"),
+
 }
-
 
 # =========================
 # GOOGLE DRIVE HELPERS
@@ -153,7 +158,7 @@ def main():
     target_date_str = now_ist.strftime("%Y-%m-%d")
     drive_service = get_drive_service()
 
-    ROOT_FOLDER_NAME = "Market_60"
+    ROOT_FOLDER_NAME = "Market_47"
 
     # Ensure root folder exists
     root_query = (
